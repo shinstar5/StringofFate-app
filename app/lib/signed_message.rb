@@ -11,8 +11,9 @@ class SignedMessage
   end
 
   def self.sign(message)
+    payload = message.to_json.b
     signature = RbNaCl::SigningKey.new(@signing_key)
-                                  .sign(message.to_json)
+                                  .sign(payload)
                                   .then { |sig| Base64.strict_encode64(sig) }
 
     { data: message, signature: }

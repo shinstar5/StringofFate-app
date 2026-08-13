@@ -111,9 +111,15 @@ module StringofFate
               routing.redirect @register_route
             end
 
-            VerifyRegistration.new(App.config).call(registration)
+            result = VerifyRegistration.new(App.config).call(registration)
 
-            flash[:notice] = 'Please check your email for a verification link'
+            flash[:notice] =
+              if StringofFate::App.environment == :development
+                "Registration started. In development, open this link to set your password: " \
+                "#{result[:verification_url]}"
+              else
+                'Please check your email for a verification link'
+              end
             routing.redirect '/'
           rescue VerifyRegistration::ApiServerError => e
             App.logger.warn "API server error: #{e.inspect}\n#{e.backtrace}"

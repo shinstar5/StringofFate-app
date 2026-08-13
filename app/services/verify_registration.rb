@@ -25,7 +25,7 @@ module StringofFate
 
       raise(VerificationError) unless response.code == 202
 
-      JSON.parse(response.to_s)
+      { verification_url: reg_details[:verification_url] }
     rescue HTTP::ConnectionError
       raise(ApiServerError)
     end
